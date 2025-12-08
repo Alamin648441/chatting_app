@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('message_reads', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('message_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->timestamp('read_at')->nullable();
             $table->timestamps();
         });
     }

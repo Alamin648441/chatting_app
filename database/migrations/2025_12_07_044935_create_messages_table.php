@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('messages', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('conversation_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->text('body')->nullable();
+            $table->json('attachments')->nullable();
+            $table->boolean('is_edit')->default(false);
             $table->timestamps();
         });
     }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\MessageController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,4 +18,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+Route::get('/conversations/{id}/messages', [MessageController::class, 'index']); // fetch messages
+Route::post('/conversations/{id}/messages', [MessageController::class, 'store']); // send message
+Route::post('/conversations/{id}/read', [MessageController::class, 'markAsRead']); // mark as read
+
+require __DIR__ . '/auth.php';

@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('conversations', function (Blueprint $table) {
             $table->id();
+            $table->string('title')->nullable();
+            $table->boolean('is_group')->default(false);
+            $table->unsignedBigInteger('created_by')->nullable();
             $table->timestamps();
         });
     }
